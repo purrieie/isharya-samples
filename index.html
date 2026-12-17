@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troopod × Isharya · Selected redesign work</title>
+<meta name="claude:search" content="A three-slide dark presentation of Troopod website redesign samples: home pages, collection pages and product pages. Each slide has category tabs and a carousel of browser and phone frames with scrolling page captures and screen recordings, plus live links. A work portfolio or case-study deck.">
+<style>
+@font-face{font-family:'Inter';font-weight:400;font-display:block;src:url(media/Inter-400.woff2) format('woff2');}
+@font-face{font-family:'Inter';font-weight:500;font-display:block;src:url(media/Inter-500.woff2) format('woff2');}
+@font-face{font-family:'Inter';font-weight:600;font-display:block;src:url(media/Inter-600.woff2) format('woff2');}
+@font-face{font-family:'Inter';font-weight:700;font-display:block;src:url(media/Inter-700.woff2) format('woff2');}
+@font-face{font-family:'Inter';font-weight:800;font-display:block;src:url(media/Inter-800.woff2) format('woff2');}
+@font-face{font-family:'Inter';font-weight:900;font-display:block;src:url(media/Inter-900.woff2) format('woff2');}
+@font-face{font-family:'DM Mono';font-weight:400;font-display:block;src:url(media/DMMono-400.woff2) format('woff2');}
+@font-face{font-family:'DM Mono';font-weight:500;font-display:block;src:url(media/DMMono-500.woff2) format('woff2');}
+:root{
+  --bg:#0E0E10;--card:#18181B;--card-2:#1F1F23;
+  --primary:#7C3BED;--violet-light:#A78BFA;--violet-deep:#6D28D9;
+  --text:#F2F2F2;--text-body:#C7C7CF;--muted:#878792;--green:#4FD18B;
+  --line:rgba(255,255,255,0.07);--line-strong:rgba(167,139,250,0.30);
+  --tint:rgba(124,59,237,0.16);
+  --r-xs:8px;--r-sm:12px;--r-lg:18px;--mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
+html,body{background:#09090b;color:var(--text);font-family:'Inter',sans-serif;}
+body{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;min-height:100vh;}
+.fit{position:relative;}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;padding:58px 84px 70px;display:flex;flex-direction:column;
+  background:var(--bg);border-radius:var(--r-xs);box-shadow:0 28px 70px -28px rgba(0,0,0,.85);transform-origin:0 0;}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(1000px 520px at 90% -10%,rgba(124,59,237,0.22),transparent 60%),
+            radial-gradient(800px 460px at -8% 110%,rgba(109,40,217,0.16),transparent 60%);}
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");}
+.layer{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--violet-light);}
+h2{white-space:nowrap;font-size:42px;font-weight:800;letter-spacing:-.025em;line-height:1.05;margin-top:14px;}
+.grad{color:var(--primary);}
+.sub{font-size:16px;color:var(--text-body);margin-top:12px;font-weight:500;}
+.foot{position:absolute;left:84px;right:84px;bottom:28px;z-index:2;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-weight:500;}
+.logo{width:106px;height:23px;background:url(media/troopod-logo.png) no-repeat left center/contain;}
+.pg{font-family:var(--mono);font-size:12px;}
+
+/* tabs */
+.tabs{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);}
+.tab{position:relative;height:38px;border:1px solid transparent;border-radius:var(--r-xs);background:transparent;color:var(--muted);
+  font:600 13px/1 'Inter',sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;transition:background .25s,color .25s,border-color .25s,box-shadow .25s;}
+.tab span{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.06em;margin-left:8px;opacity:.7;}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.03);}
+.tab.on{color:#fff;background:var(--tint);border-color:var(--line-strong);box-shadow:0 0 22px -6px rgba(124,59,237,.7);}
+.tab.on::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:shine 2.8s ease-in-out infinite;}
+@keyframes shine{0%{left:-60%}60%,100%{left:130%}}
+
+/* carousel */
+.car{position:relative;flex:1;min-height:0;margin-top:14px;}
+.stage{position:absolute;left:0;right:0;top:0;bottom:46px;}
+.it{position:absolute;left:50%;top:50%;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s;cursor:pointer;}
+.it.desk{width:560px;height:330px;margin:-165px 0 0 -280px;}
+.it.ph{width:172px;height:364px;margin:-182px 0 0 -86px;}
+.bw{position:absolute;inset:0;display:flex;flex-direction:column;background:#0f0f12;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;}
+.it.on .bw,.it.on .phone{border-color:var(--line-strong);box-shadow:0 0 70px -20px rgba(124,59,237,.85),0 30px 60px -26px rgba(0,0,0,.95);}
+.it:not(.on) .bw,.it:not(.on) .phone{filter:blur(2px) saturate(.7);transition:filter .5s;}
+.bar{flex:0 0 26px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#17171b;border-bottom:1px solid var(--line);}
+.bar i{width:8px;height:8px;border-radius:50%;}
+.bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:10px;font-family:var(--mono);font-size:9.5px;color:var(--muted);background:rgba(255,255,255,.04);padding:3px 10px;border-radius:6px;}
+.scr{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:#fff;}
+.scr img{display:block;width:100%;height:auto;will-change:transform;}
+.scr.go img{animation:pan linear infinite;animation-delay:1.2s;}
+@keyframes pan{0%{transform:translateY(0)}90%,99.9%{transform:translateY(var(--d,0))}100%{transform:translateY(0)}}
+.it:not(.on) .scr img{animation:none!important;transform:none!important;}
+.phone{position:absolute;inset:0;border-radius:26px;background:#0b0b0d;border:1px solid var(--line);padding:7px;}
+.phone::after{content:"";position:absolute;top:12px;left:50%;width:50px;height:5px;margin-left:-25px;border-radius:4px;background:#0b0b0d;z-index:3;}
+.phone .scr{position:absolute;inset:7px;border-radius:20px;}
+.phone video{display:block;width:100%;height:100%;object-fit:cover;object-position:top;}
+.nav{position:absolute;top:calc(50% - 43px);z-index:20;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-xs);
+  border:1px solid var(--line-strong);background:rgba(24,24,27,.85);backdrop-filter:blur(6px);color:#fff;cursor:pointer;transition:background .2s,transform .2s;}
+.nav:hover{background:var(--primary);transform:scale(1.05);}
+.nav.l{left:0}.nav.r{right:0}
+.cap{position:absolute;left:0;right:0;bottom:0;height:34px;display:flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;}
+.cap .ind{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet-light);}
+.cap b{font-size:17px;font-weight:700;color:#fff;}
+.cap .sep{width:1px;height:14px;background:var(--line-strong);}
+.cap .st{display:flex;align-items:baseline;gap:6px;font-size:12px;color:var(--text-body);font-weight:500;}
+.cap .st em{font-style:normal;font-family:var(--mono);font-size:15px;font-weight:500;color:var(--green);}
+.visit{font-family:var(--mono);font-size:11px;color:var(--violet-light);text-decoration:none;border:1px solid var(--line-strong);border-radius:var(--r-xs);padding:6px 12px;transition:background .2s;}
+.visit:hover{background:var(--tint);}
+
+/* intro strip on slide 1 */
+.for{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.for b{color:var(--text);font-weight:500;}
+
+/* taller phones on mobile-page slides */
+.tall h2{margin-top:14px;}
+.tall .tabs{margin-top:20px;}
+.tall .stage{top:18px;bottom:48px;}
+.tall .cap{bottom:-10px;}
+.tall .it.ph{width:192px;height:406px;margin:-203px 0 0 -96px;}
+.tall .phone{border-radius:32px;padding:8px;}
+.tall .phone .scr{inset:8px;border-radius:25px;}
+.tall .phone::after{top:15px;width:60px;height:6px;margin-left:-30px;}
+</style>
+</head>
+<body>
+
+<div class="fit"><section class="slide" data-set="home">
+  <div class="layer">
+    <div class="eyebrow">Home pages</div>
+    <h2>Home pages we have <span class="grad">redesigned and taken live.</span></h2>
+    <div class="sub">Full home page revamps for D2C brands, designed, built and managed by Troopod.</div>
+    <div class="tabs"></div>
+    <div class="car"><div class="stage"></div>
+      <button class="nav l" data-d="-1" aria-label="Previous"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="nav r" data-d="1" aria-label="Next"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="cap"></div></div>
+  </div>
+  <div class="foot"><div class="logo"></div><span class="for">Prepared for <b>Isharya</b></span><span class="pg">01</span></div>
+</section></div>
+
+<div class="fit"><section class="slide tall" data-set="plp">
+  <div class="layer">
+    <div class="eyebrow">Collection pages</div>
+    <h2>Collection pages we have <span class="grad">designed and taken live.</span></h2>
+    <div class="tabs"></div>
+    <div class="car"><div class="stage"></div>
+      <button class="nav l" data-d="-1" aria-label="Previous"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="nav r" data-d="1" aria-label="Next"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="cap"></div></div>
+  </div>
+  <div class="foot"><div class="logo"></div><span class="for">Prepared for <b>Isharya</b></span><span class="pg">02</span></div>
+</section></div>
+
+<div class="fit"><section class="slide tall" data-set="pdp">
+  <div class="layer">
+    <div class="eyebrow">Product pages</div>
+    <h2>Product pages we have <span class="grad">redesigned and tested.</span></h2>
+    <div class="tabs"></div>
+    <div class="car"><div class="stage"></div>
+      <button class="nav l" data-d="-1" aria-label="Previous"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="nav r" data-d="1" aria-label="Next"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="cap"></div></div>
+  </div>
+  <div class="foot"><div class="logo"></div><span class="for">Prepared for <b>Isharya</b></span><span class="pg">03</span></div>
+</section></div>
+
+<script>
+(function(){
+var SETS={
+ home:{type:'desk',items:[
+  {tab:'Men’s grooming',n:'Bombay Shaving Co.',kind:'Home page',u:'bombayshavingcompany.com',url:'https://www.bombayshavingcompany.com/',img:'media/home-bsc.webp'},
+  {tab:'Sports nutrition',n:'One Science',kind:'Home page',u:'onesciencenutrition.in',url:'https://onesciencenutrition.in/',img:'media/home-onescience.webp'},
+  {tab:'Protein drinks',n:'Not Rocket Science',kind:'Home page',u:'notrocketscience.in',url:'https://notrocketscience.in/',img:'media/home-nrs.webp'}]},
+ plp:{type:'ph',hold:true,items:[
+  {tab:'Festive campaign',n:'Mia by Tanishq',kind:'Diwali campaign page',url:'https://mohsufonit.github.io/mia_diwalipage/',link:'View page ↗',img:'media/mia-diwali.webp'},
+  {tab:'Gifting',n:'Fableroom',kind:'Gifting page',d:'A gifting page that helps shoppers pick by occasion, recipient and price.',url:'https://fableroom.com/collections/gifting',img:'media/fableroom-gifting.webp'},
+  {tab:'Sale page',n:'Durex',kind:'Sale collection page',d:'Durex’s 69 Big Bang Sale page, built and launched for a high-traffic sale.',url:'https://www.durexindia.com/pages/durex-69-big-bang-sale',vid:'media/durex-sale.mp4'}]},
+ pdp:{type:'ph',hold:true,items:[
+  {tab:'Jewellery',n:'Mia by Tanishq',kind:'Product page · A/B test',d:'The redesigned product page beat the old one in a live A/B test, with more buyers from the same traffic.',url:'https://www.miabytanishq.com/en_IN/river-of-light-diamond-drop-earrings/553126dneada09.html',img:'media/mia-pdp.webp',
+   res:[['+46.80%','conversion rate'],['+24.75%','add-to-cart rate'],['+36.09%','revenue per visitor']]},
+  {tab:'Hair styling',n:'Bombae',kind:'Product page',d:'The Hairplay Pro page, with studio-grade visuals that show shoppers exactly what they’re buying.',url:'https://mybombae.in/pages/hairplay-pro',vid:'media/bombae-pdp.mp4'},
+  {tab:'Sexual wellness',n:'Durex',kind:'Product page',d:'The Buzzy Rabbit page, with studio-grade visuals that show shoppers exactly what they’re buying.',url:'https://www.durexindia.com/products/durex-play-buzzy-rabbit?view=durex-play',vid:'media/durex-pdp.mp4'}]}
+};
+var IN_VIEW=new Set();
+function frame(set,s){
+  if(set.type==='desk') return '<div class="bw"><div class="bar"><i></i><i></i><i></i><span>'+s.u+'</span></div><div class="scr"><img alt="" draggable="false" src="'+s.img+'"></div></div>';
+  var inner=s.vid?'<video muted loop playsinline preload="metadata" src="'+s.vid+'"></video>':'<img alt="" draggable="false" src="'+s.img+'">';
+  return '<div class="phone"><div class="scr">'+inner+'</div></div>';
+}
+function arm(el){
+  el.querySelectorAll('.scr').forEach(function(s){var img=s.querySelector('img');if(!img)return;s.classList.remove('go');
+    var go=function(){requestAnimationFrame(function(){var d=Math.max(0,img.offsetHeight-s.clientHeight);img.style.setProperty('--d',(-d)+'px');
+      img.style.animationDuration=Math.max(12,d/70)+'s';void img.offsetWidth;s.classList.add('go');});};
+    if(img.complete)go();else img.addEventListener('load',go,{once:true});});
+}
+document.querySelectorAll('.slide').forEach(function(slide){
+  var set=SETS[slide.dataset.set],S=set.items,N=S.length,cur=0,auto=!set.hold,timer=null,split=false;
+  var stage=slide.querySelector('.stage'),tabsEl=slide.querySelector('.tabs'),cap=slide.querySelector('.cap'),car=slide.querySelector('.car');
+  stage.innerHTML=S.map(function(s,i){return '<div class="it '+set.type+'" data-i="'+i+'">'+frame(set,s)+'</div>';}).join('');
+  tabsEl.innerHTML=S.map(function(s,i){return '<button class="tab" data-i="'+i+'">'+s.tab+'<span>'+s.n+'</span></button>';}).join('');
+  var its=[].slice.call(stage.children),tabs=[].slice.call(tabsEl.children);
+  function lay(){
+    var desk=set.type==='desk',off=desk?(car.clientWidth/2-560*.62/2):290;
+    its.forEach(function(c,i){var o=((i-cur)%N+N)%N;if(o>N/2)o-=N;var a=Math.abs(o),sg=o<0?-1:1;
+      c.style.transform=a===0?'none':'translateX('+(sg*off)+'px) scale('+(desk?.62:.84)+')';
+      c.style.zIndex=10-a;c.style.opacity=a===0?1:.42;c.classList.toggle('on',a===0);
+      var v=c.querySelector('video');if(v){if(a===0&&IN_VIEW.has(slide)){v.currentTime=0;v.play().catch(function(){});}else v.pause();}
+    });
+    tabs.forEach(function(t,i){var o=((i-cur)%N+N)%N;if(o>N/2)o-=N;t.style.order=o+1;t.classList.toggle('on',i===cur);});
+    var s=S[cur];
+    if(split){var q='<div class="ind">'+s.kind+'</div><b>'+s.n+'</b><div class="d">'+s.d+'</div>';
+      if(s.res)q+='<div class="stats">'+s.res.map(function(r){return '<div class="stat"><em>'+r[0]+'</em><span>'+r[1]+'</span></div>';}).join('')+'</div>';
+      q+='<a class="visit" href="'+s.url+'" target="_blank" rel="noopener">'+(s.link||'Visit live ↗')+'</a>';cap.innerHTML=q;arm(its[cur]);return;}
+    var h='<span class="ind">'+s.kind+'</span><span class="sep"></span><b>'+s.n+'</b>';
+    if(s.res){h+='<span class="sep"></span>'+s.res.map(function(r){return '<span class="st"><em>'+r[0]+'</em>'+r[1]+'</span>';}).join('');}
+    h+='<a class="visit" href="'+s.url+'" target="_blank" rel="noopener">'+(s.link||'Visit live ↗')+'</a>';
+    cap.innerHTML=h;
+    arm(its[cur]);
+  }
+  function go(i,user){cur=(i+N)%N;if(user){auto=false;}lay();sched();}
+  function sched(){clearTimeout(timer);if(!auto)return;timer=setTimeout(function(){go(cur+1);},14000);}
+  tabs.forEach(function(t,i){t.onclick=function(){go(i,true);};});
+  its.forEach(function(c,i){c.onclick=function(){if(i!==cur)go(i,true);else window.open(S[i].url,'_blank','noopener');};});
+  slide.querySelectorAll('.nav').forEach(function(b){b.onclick=function(){go(cur+(+b.dataset.d),true);};});
+  slide._lay=lay;lay();sched();
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)IN_VIEW.add(e.target);else IN_VIEW.delete(e.target);e.target._lay&&e.target._lay();});},{threshold:.4});
+document.querySelectorAll('.slide').forEach(function(s){io.observe(s);});
+function fit(){var w=Math.min(1,(window.innerWidth-24)/1280);
+  document.querySelectorAll('.fit').forEach(function(f){var s=f.firstElementChild;s.style.transform=w<1?'scale('+w+')':'';f.style.width=1280*w+'px';f.style.height=720*w+'px';});}
+window.addEventListener('resize',fit);fit();
+})();
+</script>
+</body>
+</html>
